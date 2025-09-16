@@ -1,0 +1,61 @@
+name: CI Pipeline
+
+on:
+    push:
+        branches: [ main ]        on:
+            push:
+                # Этот блок указывает, что workflow будет запускаться при пуше (push) изменений
+                # в ветку с именем "main".
+                branches: [ main ]
+            pull_request:
+                # Этот блок указывает, что workflow будет запускаться при создании pull request,
+                # если целевая ветка для слияния — "main".
+                branches: [ main ]
+        
+        jobs:
+            build:
+                # Определение задачи (job) с именем "build".
+                runs-on: ubuntu-latest
+                # Указывает, что задача будет выполняться на виртуальной машине с последней версией Ubuntu.
+        
+                steps:
+                    # Шаги, которые будут выполняться в рамках задачи "build".
+        
+                    - name: Checkout code
+                        # Этот шаг клонирует репозиторий с кодом в виртуальную машину.
+                        uses: actions/checkout@v4
+        
+                    - name: Set up Node.js
+                        # Этот шаг устанавливает Node.js версии 18 на виртуальную машину.
+                        uses: actions/setup-node@v4
+                        with:
+                            node-version: '18'
+        
+                    - name: Install dependencies
+                        # Этот шаг устанавливает зависимости проекта, используя команду npm install.
+                        run: npm install
+        
+                    - name: Run tests
+                        # Этот шаг запускает тесты проекта, используя команду npm test.
+                        run: npm test
+    pull_request:
+        branches: [ main ]
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+                uses: actions/checkout@v4
+
+            - name: Set up Node.js
+                uses: actions/setup-node@v4
+                with:
+                    node-version: '18'
+
+            - name: Install dependencies
+                run: npm install
+
+            - name: Run tests
+                run: npm test
