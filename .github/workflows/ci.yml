@@ -1,0 +1,28 @@
+# .github/workflows/ci.yml или .gitlab-ci.yml
+
+name: Basic CI (GitHub) / или без name в GitLab
+
+on: [push, pull_request]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup environment
+        run: |
+          echo "Установка зависимостей..."
+          # Например, для Python:
+          # python -m pip install --upgrade pip
+          # pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          echo "Запуск тестов..."
+          # pytest или go test или mvn test и т.д.
+
+      - name: Build (если нужно)
+        run: |
+          echo "Сборка проекта..."
+          # make build или npm run build и т.д.
